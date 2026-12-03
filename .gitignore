@@ -1,20 +1,21 @@
-# Logs
-logs
-*.log
-*.mjs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-.env
+# Dependencies and builds
 node_modules
 dist
 dist-ssr
 *.local
 
-# Editor directories and files
+# Secrets
+.env
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editors
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -25,12 +26,7 @@ dist-ssr
 *.sln
 *.sw?
 
+# Backups from the portfolio scripts
 .backup_*/
-install-mobile-nav.sh
-
-# Local backups
-.backup_*/
-
-# Portfolio script backups
 .redesign-backup/
 .portfolio-update-backup/

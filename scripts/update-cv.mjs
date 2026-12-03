@@ -2,8 +2,8 @@
 // Put a new CV on your portfolio.
 //
 // Run from the root of your portfolio project:
-//   node update-cv.mjs "path/to/your-new-cv.pdf"          copy the PDF into the site
-//   node update-cv.mjs "path/to/your-new-cv.pdf" --push   copy it, then commit and push (Netlify deploys)
+//   npm run update-cv -- "path/to/your-new-cv.pdf"          copy the PDF into the site
+//   npm run update-cv -- "path/to/your-new-cv.pdf" --push   copy it, then commit and push (Netlify deploys)
 //
 // The site always serves the CV from public/Afeez-Temitope-Bello-CV.pdf, so this is
 // the only file that changes when you update your CV. The script also makes sure the
@@ -39,7 +39,7 @@ if (!fs.existsSync(DATA_FILE))
   fail("src/data.ts is missing. Install the redesign first: node apply-portfolio-redesign.mjs")
 
 // 2. A real PDF?
-if (!source) fail('give the path to your new CV, for example: node update-cv.mjs "C:\\Users\\you\\Downloads\\cv.pdf"')
+if (!source) fail('give the path to your new CV, for example: npm run update-cv -- "C:\\Users\\you\\Downloads\\cv.pdf"')
 if (!fs.existsSync(source)) fail(`can't find ${source}. Check the path, and put quotes around it if it has spaces.`)
 const pdf = fs.readFileSync(source)
 if (pdf.subarray(0, 5).toString() !== "%PDF-") fail(`${path.basename(source)} isn't a PDF. Export your CV as PDF first.`)
