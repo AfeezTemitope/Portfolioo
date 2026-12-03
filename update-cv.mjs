@@ -44,14 +44,13 @@ if (!fs.existsSync(source)) fail(`can't find ${source}. Check the path, and put 
 const pdf = fs.readFileSync(source)
 if (pdf.subarray(0, 5).toString() !== "%PDF-") fail(`${path.basename(source)} isn't a PDF. Export your CV as PDF first.`)
 if (pdf.length > 10 * 1024 * 1024) fail("that PDF is over 10 MB. Export it again with smaller images.")
+// 3. Copy it in (skip if it's the same file, but still run the checks below)
 if (fs.existsSync(TARGET) && Buffer.compare(fs.readFileSync(TARGET), pdf) === 0) {
-  say("That PDF is already on the site. Nothing to change.")
-  process.exit(0)
+  say("That PDF is already on the site.")
+} else {
+  fs.copyFileSync(source, TARGET)
+  say(`Copied ${path.basename(source)} to ${TARGET} (${Math.round(pdf.length / 1024)} KB)`)
 }
-
-// 3. Copy it in
-fs.copyFileSync(source, TARGET)
-say(`Copied ${path.basename(source)} to ${TARGET} (${Math.round(pdf.length / 1024)} KB)`)
 
 // 4. Buttons point at the file, not Google Docs
 const data = fs.readFileSync(DATA_FILE, "utf8")
@@ -74,6 +73,12 @@ if (fs.existsSync(SW_FILE)) {
 }
 
 // 6. Optionally publish
+const pending = execSync(`git status --porcelain -- "${TARGET}" "${DATA_FILE}" "${SW_FILE}"`, { shell: true }).toString().trim()
+if (!pending) {
+  say("Nothing changed, so there's nothing to publish.")
+  process.exit(0)
+}
+
 if (push) {
   try {
     execSync(`git add "${TARGET}" "${DATA_FILE}" "${SW_FILE}"`, { stdio: "inherit", shell: true })
