@@ -1,107 +1,71 @@
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
-import { Home, User, Code, FolderOpen, Phone } from "lucide-react"
-import { useActiveSection, scrollToSection, type SectionId } from "../hooks/useActiveSection"
+import { useState } from "react"
+import { Menu, X } from "lucide-react"
+import { profile } from "../data"
 
-const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
-    { id: "home", label: "Home", icon: Home },
-    { id: "about", label: "About", icon: User },
-    { id: "stack", label: "Stack", icon: Code },
-    { id: "projects", label: "Projects", icon: FolderOpen },
-    { id: "contact", label: "Contact", icon: Phone },
+const links = [
+  { label: "Work", href: "#work" },
+  { label: "Experience", href: "#experience" },
+  { label: "Stack", href: "#stack" },
+  { label: "Contact", href: "#contact" },
 ]
 
 export default function NavBar() {
-    const [isScrolled, setIsScrolled] = useState(false)
-    const activeSection = useActiveSection()
+  const [open, setOpen] = useState(false)
 
-    useEffect(() => {
-        let ticking = false
-        const onScroll = () => {
-            if (ticking) return
-            ticking = true
-            requestAnimationFrame(() => {
-                setIsScrolled(window.scrollY > 50)
-                ticking = false
-            })
-        }
-        onScroll()
-        window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
-    }, [])
+  return (
+    <nav className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur" aria-label="Main">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+        <a href="#top" className="font-display text-lg font-bold tracking-tight">
+          Afeez Bello
+        </a>
 
-    return (
-        <motion.nav
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-                isScrolled
-                    ? "bg-gray-950/95 backdrop-blur-lg shadow-2xl border-b border-white/10"
-                    : "bg-transparent"
-            }`}
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            role="navigation"
-            aria-label="Main navigation"
+        <div className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="text-[15px] text-ink-soft hover:text-ink hover:underline underline-offset-4">
+              {l.label}
+            </a>
+          ))}
+          <a
+            href={profile.cv}
+            download
+            className="rounded-md bg-ink px-4 py-2 text-[15px] font-medium text-paper hover:bg-ink-soft"
+          >
+            Download CV
+          </a>
+        </div>
+
+        <button
+          className="-mr-2 p-2 md:hidden"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
         >
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-                <div className="flex items-center justify-between h-16 md:h-20">
-                    {/* Logo/Brand */}
-                    <motion.button
-                        onClick={() => scrollToSection("home")}
-                        className="text-xl sm:text-2xl font-bold text-white hover:text-blue-400 transition-colors relative group"
-                        aria-label="Go to home section"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                    >
-                        <span className="flex items-center gap-2">
-                            <span className="text-2xl">💻</span>
-                            <span>Afeez Bello</span>
-                        </span>
-                        <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 group-hover:w-full transition-all duration-300" />
-                    </motion.button>
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
 
-                    {/* Desktop Navigation — mobile uses the bottom tab bar */}
-                    <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
-                        {navItems.map((item, index) => {
-                            const Icon = item.icon
-                            const isActive = activeSection === item.id
-                            return (
-                                <motion.button
-                                    key={item.id}
-                                    onClick={() => scrollToSection(item.id)}
-                                    className={`relative flex flex-col items-center gap-1 px-4 py-3 text-sm lg:text-base font-medium rounded-xl transition-all duration-300 ${
-                                        isActive
-                                            ? "text-blue-400 bg-blue-400/10"
-                                            : "text-white/70 hover:text-white hover:bg-white/5"
-                                    }`}
-                                    aria-label={`Navigate to ${item.label}`}
-                                    aria-current={isActive ? "page" : undefined}
-                                    initial={{ opacity: 0, y: -20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index * 0.1 }}
-                                    whileHover={{ scale: 1.05, y: -2 }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
-                                    <Icon size={20} aria-hidden="true" />
-                                    <span>{item.label}</span>
-                                    {isActive && (
-                                        <motion.div
-                                            className="absolute bottom-0 left-1/2 w-1 h-1 bg-blue-400 rounded-full"
-                                            layoutId="activeIndicator"
-                                            initial={false}
-                                            transition={{
-                                                type: "spring",
-                                                stiffness: 350,
-                                                damping: 30
-                                            }}
-                                        />
-                                    )}
-                                </motion.button>
-                            )
-                        })}
-                    </div>
-                </div>
-            </div>
-        </motion.nav>
-    )
+      {open && (
+        <div id="mobile-menu" className="border-t border-rule bg-paper px-5 pb-5 md:hidden">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="block border-b border-rule py-3 text-lg"
+            >
+              {l.label}
+            </a>
+          ))}
+          <a
+            href={profile.cv}
+            download
+            className="mt-4 block rounded-md bg-ink px-4 py-3 text-center font-medium text-paper"
+          >
+            Download CV
+          </a>
+        </div>
+      )}
+    </nav>
+  )
 }

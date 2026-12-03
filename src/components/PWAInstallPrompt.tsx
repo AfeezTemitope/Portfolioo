@@ -48,24 +48,24 @@ export default function PWAInstallPrompt() {
     <div
       role="dialog"
       aria-labelledby="pwa-prompt-title"
-      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 animate-fade-in-up"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 animate-fade-in-up"
     >
-      <div className="bg-gradient-to-br from-gray-900/95 to-gray-950/95 border border-blue-500/30 backdrop-blur-2xl rounded-2xl shadow-2xl shadow-blue-500/20 p-5">
+      <div className="bg-ink text-white border-t-4 border-danfo rounded-md shadow-lg p-5">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0">
-            <Download size={18} className="text-white" />
+          <div className="w-10 h-10 rounded-md bg-danfo text-ink flex items-center justify-center flex-shrink-0">
+            <Download size={18} />
           </div>
           <div className="flex-1 min-w-0">
             <h3 id="pwa-prompt-title" className="text-sm font-semibold text-white mb-1">
-              Install Portfolio
+              Install this portfolio
             </h3>
             <p className="text-xs text-white/70 leading-relaxed">
-              Add Afeez's portfolio to your home screen for instant access — works offline too.
+              Add it to your home screen. It also opens offline.
             </p>
             <div className="flex gap-2 mt-3">
               <button
                 onClick={handleInstall}
-                className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white text-xs font-semibold py-2 px-3 rounded-lg transition-all"
+                className="flex-1 bg-danfo hover:bg-white text-ink text-xs font-semibold py-2 px-3 rounded-md transition-all"
               >
                 Install
               </button>
