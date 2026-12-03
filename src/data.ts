@@ -72,6 +72,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Node.js", "Express", "Prisma", "Neon PostgreSQL", "Next.js", "Tailwind CSS"],
     href: "https://klassrun.com",
     hrefLabel: "Visit klassrun.com",
+    images: [{ src: "/klassrun-site.webp", alt: "Klassrun website", width: 1600, height: 798 }],
   },
   {
     name: "MOLEK School Management System",
@@ -107,6 +108,7 @@ export const caseStudies: CaseStudy[] = [
     href: "https://ibejulekki.lg.gov.ng/",
     hrefLabel: "Visit the council site",
     logo: "/ibeju-lekki-logo.webp",
+    images: [{ src: "/ibeju-lekki-site.webp", alt: "Ibeju-Lekki Local Government website", width: 943, height: 917 }],
   },
   {
     name: "AYUR healthcare platform",
