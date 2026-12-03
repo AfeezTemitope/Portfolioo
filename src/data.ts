@@ -22,12 +22,12 @@ export const socials = [
 ]
 
 // The status board in the hero
-export type Status = "Building" | "Live" | "In production" | "Handed over"
+export type Status = "Building" | "Live" | "On retainer" | "Handed over"
 export const board: { name: string; what: string; status: Status; href?: string }[] = [
   { name: "Samwab", what: "Django backend for a vintage-luxury vault and marketplace", status: "Building" },
   { name: "Klassrun", what: "AI-powered school management SaaS", status: "Live", href: "https://klassrun.com" },
   { name: "Ibeju-Lekki LGA", what: "Official local government website", status: "Handed over", href: "https://ibejulekki.lg.gov.ng/" },
-  { name: "MOLEK", what: "School platform with an offline exam app", status: "In production", href: "https://molekschools.com" },
+  { name: "MOLEK", what: "School platform with an offline exam app", status: "On retainer", href: "https://molekschools.com" },
 ]
 
 export type CaseStudy = {
@@ -39,7 +39,8 @@ export type CaseStudy = {
   stack: string[]
   href?: string
   hrefLabel?: string
-  image?: string
+  images?: { src: string; alt: string; width: number; height: number }[]
+  logo?: string
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -74,7 +75,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     name: "MOLEK School Management System",
-    role: "Full stack, solo engineer",
+    role: "Full stack engineer, on retainer",
     dates: "2025 – now",
     summary:
       "Four applications for a Nigerian secondary school: a Django REST API, a React admin dashboard, a React student portal and an offline Electron exam app.",
@@ -86,7 +87,10 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Django", "React", "PostgreSQL", "Redis", "Electron", "SQLite"],
     href: "https://molekschools.com",
     hrefLabel: "Visit molekschools.com",
-    image: "/molek-admin.webp",
+    images: [
+      { src: "/molek-admin.webp", alt: "MOLEK admin dashboard", width: 1920, height: 1080 },
+      { src: "/molek-cbt.webp", alt: "MOLEK offline exam app", width: 1920, height: 1080 },
+    ],
   },
   {
     name: "Ibeju-Lekki Local Government website",
@@ -102,6 +106,21 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Sanity"],
     href: "https://ibejulekki.lg.gov.ng/",
     hrefLabel: "Visit the council site",
+    logo: "/ibeju-lekki-logo.webp",
+  },
+  {
+    name: "AYUR healthcare platform",
+    role: "Contract backend engineer",
+    dates: "Jan – Feb 2026",
+    summary:
+      "The complete backend for a healthcare app, serving a Flutter mobile app and a web client through one REST API.",
+    points: [
+      "17 Prisma models and 40+ endpoints covering sign-in, profiles, wallets, care goals, health records and provider onboarding.",
+      "Step-locked patient sign-in (OTP, then profile, then PIN) and Paystack wallet top-ups confirmed by webhook.",
+      "Health records stored on Cloudinary, shared by permission (view, download, reshare) through signed links that expire.",
+    ],
+    stack: ["Node.js", "Express", "PostgreSQL", "Prisma", "Paystack", "Cloudinary"],
+    images: [{ src: "/ayur.webp", alt: "AYUR healthcare app", width: 400, height: 225 }],
   },
 ]
 
@@ -164,11 +183,20 @@ export const experience: Job[] = [
     ],
   },
   {
+    title: "Full stack engineer, on retainer",
+    org: "MOLEK Schools, Lagos",
+    dates: "Jul 2025 – now",
+    points: [
+      "Built and maintain the school's four apps: Django REST API, React admin dashboard, React student portal and an offline Electron exam app.",
+      "Nigerian grading system, class ranking and cumulative report cards; aggregation cut from 2,100 queries to 3.",
+      "Automated daily PostgreSQL backups via GitHub Actions; new features and fixes as the school needs them.",
+    ],
+  },
+  {
     title: "Freelance full stack engineer",
     org: "Self-employed",
     dates: "Jul 2025 – now",
     points: [
-      "MOLEK School Management System: Django API, two React apps and an offline Electron exam app.",
       "Budu Elite FC blog (Django REST, React, Redis) and Eco Warrior Africa (Cloudinary media).",
     ],
   },
@@ -184,7 +212,6 @@ export const experience: Job[] = [
 ]
 
 export const otherProjects = [
-  { name: "AYUR healthcare backend", what: "Node.js/Express API for a Flutter health app", href: "" },
   { name: "Budu Elite FC", what: "Football club blog with an admin CMS", href: "https://befa-five.vercel.app/" },
   { name: "Eco Warrior Africa", what: "Climate storytelling platform", href: "https://eco-warrior-8041.onrender.com/" },
   { name: "CS Vault", what: "Final-year project database for LASU computer science", href: "https://csvault.xyz/" },

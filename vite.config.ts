@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [tailwindcss()],
   build: {
     target: 'es2020',
@@ -11,13 +11,15 @@ export default defineConfig({
     cssCodeSplit: true,
     minify: 'esbuild',
     rollupOptions: {
-      output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'motion': ['framer-motion'],
-          'icons': ['lucide-react', 'react-icons'],
-        },
-      },
+      // Split vendor code for the browser build only; the prerender (SSR) build keeps it external.
+      output: isSsrBuild
+        ? {}
+        : {
+            manualChunks: {
+              'react-vendor': ['react', 'react-dom'],
+              'icons': ['lucide-react'],
+            },
+          },
     },
   },
   server: {
@@ -25,4 +27,4 @@ export default defineConfig({
       'Cache-Control': 'no-store',
     },
   },
-})
+}))

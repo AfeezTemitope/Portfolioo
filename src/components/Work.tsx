@@ -9,13 +9,16 @@ export default function Work() {
           Selected work
         </h2>
         <p className="mt-3 max-w-[60ch] text-lg text-muted">
-          Four systems with real users, real money or real records behind them.
+          Systems with real users, real money or real records behind them.
         </p>
 
         <div className="mt-12">
           {caseStudies.map((c) => (
             <article key={c.name} className="grid gap-6 border-t border-rule py-12 md:grid-cols-[18rem_1fr] md:gap-12">
               <div>
+                {c.logo && (
+                  <img src={c.logo} alt="" width={64} height={64} loading="lazy" className="mb-4 h-16 w-16 object-contain" />
+                )}
                 <h3 className="font-display text-2xl leading-tight font-bold sm:text-3xl">{c.name}</h3>
                 <p className="mt-2 text-ink-soft">{c.role}</p>
                 <p className="text-muted">{c.dates}</p>
@@ -38,15 +41,20 @@ export default function Work() {
                     </li>
                   ))}
                 </ul>
-                {c.image && (
-                  <img
-                    src={c.image}
-                    alt={`${c.name} admin dashboard`}
-                    loading="lazy"
-                    width={1920}
-                    height={1080}
-                    className="mt-6 w-full rounded-sm border border-rule"
-                  />
+                {c.images && (
+                  <div className={`mt-6 grid gap-3 ${c.images.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                    {c.images.map((img) => (
+                      <img
+                        key={img.src}
+                        src={img.src}
+                        alt={img.alt}
+                        loading="lazy"
+                        width={img.width}
+                        height={img.height}
+                        className={`w-full rounded-sm border border-rule ${img.width < 800 ? "max-w-md" : ""}`}
+                      />
+                    ))}
+                  </div>
                 )}
                 {c.href && (
                   <a

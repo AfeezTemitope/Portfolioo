@@ -3,13 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://afeeztemitope.com/</loc>
-        <lastmod>2026-04-26</lastmod>
+        <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <image:image>
             <image:loc>https://res.cloudinary.com/dgvjxhqjd/image/upload/v1753571024/DSC06734-2_e4ykmb.jpg</image:loc>
             <image:title>Afeez Temitope Bello</image:title>
-            <image:caption>Full Stack Engineer and Co-Founder, Klassrun Technologies Ltd.</image:caption>
+            <image:caption>Full stack software engineer in Lagos, Nigeria</image:caption>
         </image:image>
     </url>
     <url>

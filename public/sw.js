@@ -1,7 +1,7 @@
 // Service Worker — Afeez Temitope Bello Portfolio
 // Strategy: Network-first for HTML, stale-while-revalidate for assets
 
-const CACHE_VERSION = "v1.1.0";
+const CACHE_VERSION = "v2.0.0";
 const STATIC_CACHE = `static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 const IMAGE_CACHE = `images-${CACHE_VERSION}`;
@@ -121,6 +121,6 @@ self.addEventListener("fetch", (event) => {
 
   // Default — network with cache fallback
   event.respondWith(
-    fetch(request).catch(() => caches.match(request) as Promise<Response>)
+    fetch(request).catch(() => caches.match(request))
   );
 });

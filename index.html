@@ -17,13 +17,14 @@
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preload" as="image" href="/fallback.webp" fetchpriority="high" />
+    <meta property="og:image:type" content="image/jpeg" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="google-site-verification" content="osudRQZox0paLLCcVmT7eKVCUAXj1xzQhgdsCIRvckA" />
     <!-- Bing Webmaster Tools  -->
     <meta name="msvalidate.01" content="0ED188D7D543BF61CB7A372B58C53D1E" />
 
-    <title>Afeez Temitope Bello — Full Stack Engineer </title>
+    <title>Afeez Temitope Bello — Full Stack Software Engineer, Lagos (Python/Django, Next.js)</title>
 
     <!-- Canonical & Verification -->
     <link rel="canonical" href="https://afeeztemitope.com" />
@@ -36,7 +37,7 @@
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Afeez Temitope Bello (tbelzbby) | Full Stack Engineer " />
+    <meta property="og:title" content="Afeez Temitope Bello — Full Stack Software Engineer, Lagos" />
     <meta property="og:description" content="Full stack software engineer in Lagos. Python/Django and Next.js. Samwab, Klassrun, MOLEK and the Ibeju-Lekki LGA website." />
     <meta property="og:image" content="https://res.cloudinary.com/dgvjxhqjd/image/upload/v1753571024/DSC06734-2_e4ykmb.jpg" />
     <meta property="og:image:width" content="800" />
@@ -50,7 +51,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Temitop58657799" />
     <meta name="twitter:creator" content="@Temitop58657799" />
-    <meta name="twitter:title" content="Afeez Temitope Bello (tbelzbby) | Full Stack Engineer " />
+    <meta name="twitter:title" content="Afeez Temitope Bello — Full Stack Software Engineer, Lagos" />
     <meta name="twitter:description" content="Full stack software engineer in Lagos. Python/Django and Next.js." />
     <meta name="twitter:image" content="https://res.cloudinary.com/dgvjxhqjd/image/upload/v1753571024/DSC06734-2_e4ykmb.jpg" />
 
@@ -89,10 +90,9 @@
                 }
             },
             "knowsAbout": [
-                "React", "Node.js", "Express.js", "Django", "Python",
-                "JavaScript", "TypeScript", "PostgreSQL", "MongoDB",
-                "Sui Move", "Web3", "Blockchain", "REST APIs",
-                "Prisma ORM", "Paystack", "Cloudinary", "Full Stack Development"
+                "Python", "Django", "Django REST Framework", "Next.js", "React",
+                "TypeScript", "Node.js", "PostgreSQL", "Redis", "Stripe", "Paystack",
+                "REST APIs", "Test-driven development", "Full Stack Development"
             ],
             "sameAs": [
                 "https://github.com/AfeezTemitope",
@@ -151,21 +151,13 @@
     <!-- Sitemap -->
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
-    <!-- Critical inline CSS — first paint before React hydrates -->
+    <!-- Background colour before the stylesheet loads -->
     <style>
-      html, body { background: #eef1f4; color: #14213d; margin: 0; padding: 0; }
-      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-      #initial-loader { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #eef1f4; font-weight: 700; font-size: 1.25rem; }
+      html, body { background: #eef1f4; color: #14213d; margin: 0; }
     </style>
 </head>
 <body>
-<div id="root">
-    <!-- Initial loader (shown before React hydrates — invisible to users on fast networks) -->
-    <div id="initial-loader">
-        <h1 class="seo-h1" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Afeez Temitope Bello — Full Stack Software Engineer</h1>
-        <span>Afeez Temitope Bello</span>
-    </div>
-</div>
+<div id="root"><!--app-html--></div>
 <script type="module" src="/src/main.tsx"></script>
 
 <!-- Service Worker registration -->

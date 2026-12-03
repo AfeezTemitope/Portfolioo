@@ -30,3 +30,7 @@ install-mobile-nav.sh
 
 # Local backups
 .backup_*/
+
+# Portfolio script backups
+.redesign-backup/
+.portfolio-update-backup/
