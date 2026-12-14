@@ -14,22 +14,21 @@ export default function Hero() {
         <div className="max-w-2xl">
           <div className="flex items-center gap-4">
             <img
-              src="/fallback.webp"
-              alt="Afeez Temitope Bello"
+              src={profile.photo}
+              alt={profile.photoAlt}
               width={72}
               height={72}
               className="h-[72px] w-[72px] shrink-0 rounded-full object-cover object-[50%_15%] md:hidden"
             />
-            <p className="text-[15px] text-muted">
-              {profile.title}, {profile.location}
-            </p>
+            <p className="text-[15px] text-muted">{profile.name}</p>
           </div>
-          <h1 className="mt-3 font-display text-5xl leading-[0.95] font-extrabold tracking-[-0.03em] sm:text-7xl">
-            Afeez Temitope
-            <br />
-            Bello
+          <h1 className="mt-3 font-display font-extrabold tracking-[-0.03em]">
+            <span className="block text-4xl leading-[1.02] sm:text-5xl lg:text-6xl">{profile.headline[0]}</span>
+            <span className="mt-3 block max-w-[24ch] text-2xl leading-tight font-bold tracking-[-0.02em] text-ink-soft sm:text-3xl">
+              {profile.headline[1]}
+            </span>
           </h1>
-          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-soft">{profile.intro}</p>
+          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-soft">{profile.subline}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -49,8 +48,8 @@ export default function Hero() {
         </div>
 
         <img
-          src="/fallback.webp"
-          alt="Afeez Temitope Bello"
+          src={profile.photo}
+          alt={profile.photoAlt}
           width={260}
           height={325}
           fetchPriority="high"

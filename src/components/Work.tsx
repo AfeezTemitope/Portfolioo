@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react"
-import { caseStudies } from "../data"
+import { caseStudies, isFilled } from "../data"
 
 export default function Work() {
   return (
@@ -17,9 +17,10 @@ export default function Work() {
             <article key={c.name} className="grid gap-6 border-t border-rule py-12 md:grid-cols-[18rem_1fr] md:gap-12">
               <div>
                 {c.logo && (
-                  <img src={c.logo} alt="" width={64} height={64} loading="lazy" className="mb-4 h-16 w-16 object-contain" />
+                  <img src={c.logo} alt={c.logoAlt ?? ""} width={64} height={64} loading="lazy" className="mb-4 h-16 w-16 object-contain" />
                 )}
                 <h3 className="font-display text-2xl leading-tight font-bold sm:text-3xl">{c.name}</h3>
+                {c.company && <p className="mt-2 text-sm font-medium text-muted">{c.company}</p>}
                 <p className="mt-2 text-ink-soft">{c.role}</p>
                 <p className="text-muted">{c.dates}</p>
                 <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
@@ -33,6 +34,22 @@ export default function Work() {
 
               <div className="max-w-[68ch]">
                 <p className="text-lg leading-relaxed">{c.summary}</p>
+                {(() => {
+                  const filled = (c.metrics ?? []).filter((m) => isFilled(m.value))
+                  if (!filled.length) return null
+                  return (
+                    <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-rule py-4 sm:grid-cols-3">
+                      {filled.map((m) => (
+                        <div key={m.label}>
+                          <dt className="text-sm text-muted">{m.label}</dt>
+                          <dd className="font-display text-2xl font-bold">
+                            {typeof m.value === "number" ? m.value.toLocaleString("en-US") : m.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )
+                })()}
                 <ul className="mt-5 space-y-3">
                   {c.points.map((p) => (
                     <li key={p} className="relative pl-5 leading-relaxed text-ink-soft">
@@ -56,17 +73,47 @@ export default function Work() {
                     ))}
                   </div>
                 )}
-                {c.href && (
-                  <a
-                    href={c.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-1 font-medium underline decoration-danfo decoration-2 underline-offset-4 hover:decoration-ink"
-                  >
-                    {c.hrefLabel}
-                    <ArrowUpRight size={18} aria-hidden />
-                  </a>
+                {c.note && (
+                  <p className="mt-6 text-sm text-muted">
+                    {c.note.text}
+                    {c.note.link && isFilled(c.note.link.href) && (
+                      <>
+                        {" "}
+                        <a
+                          href={c.note.link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-danfo decoration-2 underline-offset-4 hover:decoration-ink"
+                        >
+                          {c.note.link.label}
+                        </a>
+                      </>
+                    )}
+                  </p>
                 )}
+                {(() => {
+                  const links = [
+                    ...(c.href && c.hrefLabel ? [{ label: c.hrefLabel, href: c.href }] : []),
+                    ...(c.links ?? []),
+                  ].filter((l) => isFilled(l.href))
+                  if (!links.length) return null
+                  return (
+                    <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                      {links.map((l) => (
+                        <a
+                          key={l.href}
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-medium underline decoration-danfo decoration-2 underline-offset-4 hover:decoration-ink"
+                        >
+                          {l.label}
+                          <ArrowUpRight size={18} aria-hidden />
+                        </a>
+                      ))}
+                    </div>
+                  )
+                })()}
               </div>
             </article>
           ))}

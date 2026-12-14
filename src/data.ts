@@ -1,21 +1,29 @@
 // All portfolio content lives here, kept in step with the CV.
 
+// Placeholders: anything that is empty, null or starts with "TODO" renders nothing on the site.
+// Search this file for "TODO" to find what is still to fill in.
+export const isFilled = (v: string | number | null | undefined): boolean =>
+  typeof v === "number" ? true : typeof v === "string" ? v.trim() !== "" && !v.trim().startsWith("TODO") : false
+
 export const profile = {
-  name: "Afeez Temitope Bello",
+  name: "Bello Afeez Temitope",
   title: "Software engineer",
-  focus: "Python, TypeScript and Java",
   location: "Lagos, Nigeria",
   email: "belloafeez28@gmail.com",
   phone: "+234 901 446 5194",
   cv: "/Afeez-Temitope-Bello-CV.pdf",
-  intro:
-    "Software engineer building production web platforms with Python/Django, Node.js and React/Next.js, with working knowledge of Java and Spring Boot. I currently own the full stack of Samwab, a luxury resale marketplace, and co-founded Klassrun, a school management SaaS now live in production. I build systems that handle payments and records correctly, work test-first, and deliver end to end, from data model to deployment.",
+  photo: "/images/afeez.webp",
+  photoAlt: "Bello Afeez Temitope, software engineer and co-founder of Klassrun",
+  headline: ["Co-founder of Klassrun.", "Software engineer building production systems in Lagos, Nigeria."],
+  subline:
+    "I build AI-powered school software for Nigerian schools, and production backends with Python/Django, Node.js and Next.js.",
 }
 
 export const socials = [
   { label: "GitHub", href: "https://github.com/AfeezTemitope" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/afeez-bello-548749275/" },
   { label: "X", href: "https://x.com/Temitop58657799" },
+  { label: "Medium", href: "https://medium.com/@belloafeez28" },
   { label: "WhatsApp", href: "https://wa.me/2349014465194" },
   { label: "Instagram", href: "https://www.instagram.com/tbelzbby08" },
   { label: "TikTok", href: "https://www.tiktok.com/@afeez_can_code" },
@@ -23,6 +31,9 @@ export const socials = [
 
 // The status board in the hero
 export type Status = "Building" | "Live" | "On retainer" | "Handed over"
+// Shown in the footer
+export const footerSocials = ["GitHub", "LinkedIn", "X", "Medium", "TikTok"]
+
 export const board: { name: string; what: string; status: Status; href?: string }[] = [
   { name: "Samwab", what: "Full stack for a vintage-luxury vault and marketplace", status: "Building" },
   { name: "Klassrun", what: "AI-powered school management SaaS", status: "Live", href: "https://klassrun.com" },
@@ -41,28 +52,18 @@ export type CaseStudy = {
   hrefLabel?: string
   images?: { src: string; alt: string; width: number; height: number }[]
   logo?: string
+  logoAlt?: string
+  // Company line under the project name
+  company?: string
+  // Extra links; a TODO or empty href is not shown
+  links?: { label: string; href: string }[]
+  // Numbers row; hidden until at least one value is filled
+  metrics?: { label: string; value: string | number | null }[]
+  // Small note under the project, with an optional link (hidden while TODO)
+  note?: { text: string; link?: { label: string; href: string } }
 }
 
 export const caseStudies: CaseStudy[] = [
-  {
-    name: "Samwab",
-    role: "Full stack engineer, Django and React",
-    dates: "Nov 2026 – now",
-    summary:
-      "A marketplace where authenticated luxury pieces are stored in a vault, get a digital passport, and can change owner without leaving the shelf. I built the Django API from an empty repository, and I now own the React frontend as well.",
-    points: [
-      "34 API endpoints by build E34, test-first: 770+ automated tests at 100% line coverage, run on both SQLite and PostgreSQL.",
-      "Stripe checkout with idempotency keys so a retried “Pay” never creates a second order, Stripe refunds shown per piece, and Illinois sales tax on every order.",
-      "The whole order life cycle: courier booking or collection in person with a photo-ID check, delivery confirmation, a 12-hour return window that a scheduled job closes, and returns with their own checks.",
-      "The React 19 and TypeScript frontend (about 25,000 lines, 180 tests) talks to the API through a Cloudflare Worker that keeps the sign-in cookie first-party. I review every pull request against the API contract and I'm leading the move to Next.js.",
-      "An append-only audit trail, role-based staff access, and sign-in with Argon2 passwords and TOTP two-step login for staff.",
-      "Next: an AI service API, fed with data from the Django backend.",
-    ],
-    stack: ["Django REST Framework", "PostgreSQL", "Stripe", "React", "TypeScript", "Cloudflare Workers"],
-    href: "https://samwabluxury.com",
-    hrefLabel: "Visit samwabluxury.com",
-    images: [{ src: "/samwab-shop.webp", alt: "Samwab shop page", width: 1600, height: 891 }],
-  },
   {
     name: "Klassrun",
     role: "Co-founder and software engineer",
@@ -77,7 +78,36 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Node.js", "Express", "Prisma", "Neon PostgreSQL", "Next.js", "Tailwind CSS"],
     href: "https://klassrun.com",
     hrefLabel: "Visit klassrun.com",
+    company: "Klassrun Technologies Ltd · RC 9463863",
+    // TODO: fill in real figures (a number or text like "1,200+"). The row stays hidden until one is filled.
+    metrics: [
+      { label: "Schools", value: null }, // TODO
+      { label: "Students", value: null }, // TODO
+      { label: "Teachers", value: null }, // TODO
+      { label: "Report cards generated", value: null }, // TODO
+      { label: "Lesson notes generated", value: null }, // TODO
+    ],
     images: [{ src: "/klassrun-site.webp", alt: "Klassrun website", width: 1600, height: 798 }],
+  },
+  {
+    name: "Ibeju-Lekki Local Government website",
+    role: "Full stack, contract",
+    dates: "Apr – Aug 2026",
+    summary:
+      "The official website of Ibeju-Lekki Local Government Area, live on the government domain and run by council staff without a developer.",
+    points: [
+      "Recovered eight years of council news from a WordPress SQL export with no admin access: 849 articles and 1,700+ photos, nothing lost.",
+      "A Sanity CMS with an editorial dashboard that flags posts missing a cover image, alt text or summary.",
+      "Worked around the Public Suffix List limit on lg.gov.ng domains and cut DNS over without interrupting council email.",
+    ],
+    stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Sanity"],
+    href: "https://ibejulekki.lg.gov.ng/",
+    hrefLabel: "Visit the council site",
+    logo: "/ibeju-lekki-logo.webp",
+    logoAlt: "Ibeju-Lekki Local Government logo",
+    // TODO: replace TODO_URL with the page on ibejulekki.lg.gov.ng that shows your profile
+    links: [{ label: "Credited on the official site", href: "TODO_URL" }],
+    images: [{ src: "/ibeju-lekki-site.webp", alt: "Ibeju-Lekki Local Government website", width: 943, height: 917 }],
   },
   {
     name: "MOLEK School Management System",
@@ -99,21 +129,23 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    name: "Ibeju-Lekki Local Government website",
-    role: "Full stack, contract",
-    dates: "Apr – Aug 2026",
+    name: "Samwab",
+    role: "Full stack engineer, Django and React",
+    dates: "Nov 2026 – now",
     summary:
-      "The official website of Ibeju-Lekki Local Government Area, live on the government domain and run by council staff without a developer.",
+      "A marketplace where authenticated luxury pieces are stored in a vault, get a digital passport, and can change owner without leaving the shelf. I built the Django API from an empty repository, and I now own the React frontend as well.",
     points: [
-      "Recovered eight years of council news from a WordPress SQL export with no admin access: 849 articles and 1,700+ photos, nothing lost.",
-      "A Sanity CMS with an editorial dashboard that flags posts missing a cover image, alt text or summary.",
-      "Worked around the Public Suffix List limit on lg.gov.ng domains and cut DNS over without interrupting council email.",
+      "34 API endpoints by build E34, test-first: 770+ automated tests at 100% line coverage, run on both SQLite and PostgreSQL.",
+      "Stripe checkout with idempotency keys so a retried “Pay” never creates a second order, Stripe refunds shown per piece, and Illinois sales tax on every order.",
+      "The whole order life cycle: courier booking or collection in person with a photo-ID check, delivery confirmation, a 12-hour return window that a scheduled job closes, and returns with their own checks.",
+      "The React 19 and TypeScript frontend (about 25,000 lines, 180 tests) talks to the API through a Cloudflare Worker that keeps the sign-in cookie first-party. I review every pull request against the API contract and I'm leading the move to Next.js.",
+      "An append-only audit trail, role-based staff access, and sign-in with Argon2 passwords and TOTP two-step login for staff.",
+      "Next: an AI service API, fed with data from the Django backend.",
     ],
-    stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Sanity"],
-    href: "https://ibejulekki.lg.gov.ng/",
-    hrefLabel: "Visit the council site",
-    logo: "/ibeju-lekki-logo.webp",
-    images: [{ src: "/ibeju-lekki-site.webp", alt: "Ibeju-Lekki Local Government website", width: 943, height: 917 }],
+    stack: ["Django REST Framework", "PostgreSQL", "Stripe", "React", "TypeScript", "Cloudflare Workers"],
+    href: "https://samwabluxury.com",
+    hrefLabel: "Visit samwabluxury.com",
+    images: [{ src: "/samwab-shop.webp", alt: "Samwab shop page", width: 1600, height: 891 }],
   },
   {
     name: "AYUR healthcare platform",
@@ -127,6 +159,11 @@ export const caseStudies: CaseStudy[] = [
       "Health records stored on Cloudinary, shared by permission (view, download, reshare) through signed links that expire.",
     ],
     stack: ["Node.js", "Express", "PostgreSQL", "Prisma", "Paystack", "Cloudinary"],
+    note: {
+      text: "Backend only, delivered under client confidentiality.",
+      // TODO: put the Medium article URL here once it's published; until then only the first sentence shows
+      link: { label: "Architecture write-up on Medium.", href: "TODO_MEDIUM_URL" },
+    },
     images: [{ src: "/ayur.webp", alt: "AYUR healthcare app", width: 400, height: 225 }],
   },
 ]
@@ -225,9 +262,19 @@ export const otherProjects = [
   { name: "CS Vault", what: "Final-year project database for LASU computer science", href: "https://csvault.xyz/" },
   { name: "HopeChain", what: "Fundraising dApp on Sui Move", href: "https://hope-chain-2025-sui-hackerton.vercel.app/" },
   { name: "Attendance app", what: "Workplace attendance with timer checks", href: "https://attendanceapp-uok5.onrender.com/" },
-  { name: "Badify", what: "Flask music search on the Deezer API", href: "https://badify-music-app.onrender.com/" },
-  { name: "Movie Discovery Hub", what: "Browse and filter films via TMDB", href: "https://our-fav-hub.vercel.app/" },
 ]
+
+export const teaching: { text: string; href?: string; hrefLabel?: string }[] = [
+  { text: "Technical instructor, YOU LEAD programme (March 2026) — ran a four-week coding bootcamp for 32 beginners." },
+  { text: "Python backend instructor — teaching backend fundamentals to beginners." },
+  { text: "Coding content on TikTok —", href: "https://www.tiktok.com/@afeez_can_code", hrefLabel: "@afeez_can_code" },
+  { text: "Mentoring junior developers through client builds." },
+]
+
+export const writing = {
+  intro: "Real problems from building software in Nigeria — with the numbers, the mistakes and the fixes.",
+  profileUrl: "https://medium.com/@belloafeez28",
+}
 
 export const stack: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java"] },

@@ -4,6 +4,7 @@ import { profile } from "../data"
 
 const links = [
   { label: "Work", href: "#work" },
+  { label: "Writing", href: "#writing" },
   { label: "Experience", href: "#experience" },
   { label: "Stack", href: "#stack" },
   { label: "Contact", href: "#contact" },
