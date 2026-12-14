@@ -2,14 +2,14 @@
 
 export const profile = {
   name: "Afeez Temitope Bello",
-  title: "Full stack software engineer",
-  focus: "Python/Django and Next.js",
+  title: "Software engineer",
+  focus: "Python, TypeScript and Java",
   location: "Lagos, Nigeria",
   email: "belloafeez28@gmail.com",
   phone: "+234 901 446 5194",
   cv: "/Afeez-Temitope-Bello-CV.pdf",
   intro:
-    "I build backends that hold up when real money and real records move through them, and the Next.js and React screens on top. Right now that means the Django backend of Samwab, a vintage-luxury marketplace, and Klassrun, the school management SaaS I co-founded.",
+    "Software engineer building production web platforms with Python/Django, Node.js and React/Next.js, with working knowledge of Java and Spring Boot. I currently own the full stack of Samwab, a luxury resale marketplace, and co-founded Klassrun, a school management SaaS now live in production. I build systems that handle payments and records correctly, work test-first, and deliver end to end, from data model to deployment.",
 }
 
 export const socials = [
@@ -24,7 +24,7 @@ export const socials = [
 // The status board in the hero
 export type Status = "Building" | "Live" | "On retainer" | "Handed over"
 export const board: { name: string; what: string; status: Status; href?: string }[] = [
-  { name: "Samwab", what: "Django backend for a vintage-luxury vault and marketplace", status: "Building" },
+  { name: "Samwab", what: "Full stack for a vintage-luxury vault and marketplace", status: "Building" },
   { name: "Klassrun", what: "AI-powered school management SaaS", status: "Live", href: "https://klassrun.com" },
   { name: "Ibeju-Lekki LGA", what: "Official local government website", status: "Handed over", href: "https://ibejulekki.lg.gov.ng/" },
   { name: "MOLEK", what: "School platform with an offline exam app", status: "On retainer", href: "https://molekschools.com" },
@@ -46,17 +46,22 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     name: "Samwab",
-    role: "Backend engineer, Python/Django",
+    role: "Full stack engineer, Django and React",
     dates: "Nov 2026 – now",
     summary:
-      "A marketplace where authenticated luxury pieces are stored in a vault, get a digital passport, and can change owner without leaving the shelf. I took the backend from an empty repository to a live API in weeks.",
+      "A marketplace where authenticated luxury pieces are stored in a vault, get a digital passport, and can change owner without leaving the shelf. I built the Django API from an empty repository, and I now own the React frontend as well.",
     points: [
-      "770+ automated tests at 100% line coverage, run on both SQLite and PostgreSQL to catch database-specific bugs.",
-      "Stripe checkout with webhook-confirmed payments, money stored as integer cents, and idempotency keys so a retried “Pay” can never create a second order.",
-      "An append-only audit trail no one can edit or delete, role-based staff access, and django-allauth sign-in with Argon2 and TOTP two-step login for staff.",
-      "Catalog, per-item records with a custody state machine, timed drops with mailing-list early access, and an OpenAPI contract the Next.js team builds against.",
+      "34 API endpoints by build E34, test-first: 770+ automated tests at 100% line coverage, run on both SQLite and PostgreSQL.",
+      "Stripe checkout with idempotency keys so a retried “Pay” never creates a second order, Stripe refunds shown per piece, and Illinois sales tax on every order.",
+      "The whole order life cycle: courier booking or collection in person with a photo-ID check, delivery confirmation, a 12-hour return window that a scheduled job closes, and returns with their own checks.",
+      "The React 19 and TypeScript frontend (about 25,000 lines, 180 tests) talks to the API through a Cloudflare Worker that keeps the sign-in cookie first-party. I review every pull request against the API contract and I'm leading the move to Next.js.",
+      "An append-only audit trail, role-based staff access, and sign-in with Argon2 passwords and TOTP two-step login for staff.",
+      "Next: an AI service API, fed with data from the Django backend.",
     ],
-    stack: ["Django REST Framework", "PostgreSQL 16", "Stripe", "Cloudinary", "Render"],
+    stack: ["Django REST Framework", "PostgreSQL", "Stripe", "React", "TypeScript", "Cloudflare Workers"],
+    href: "https://samwabluxury.com",
+    hrefLabel: "Visit samwabluxury.com",
+    images: [{ src: "/samwab-shop.webp", alt: "Samwab shop page", width: 1600, height: 891 }],
   },
   {
     name: "Klassrun",
@@ -135,13 +140,14 @@ export type Job = {
 
 export const experience: Job[] = [
   {
-    title: "Backend engineer (Python/Django)",
+    title: "Full stack engineer (Django and React)",
     org: "Samwab, Lagos",
     dates: "Nov 2026 – now",
     points: [
-      "Django REST API for a vintage-luxury vault and marketplace on PostgreSQL (Neon), deployed on Render.",
+      "Built the Django REST API from an empty repository: 34 endpoints by build E34, PostgreSQL (Neon), deployed on Render.",
       "Test-first: 770+ tests at 100% coverage; every feature ships as a self-checking install with tested rollback.",
-      "Stripe checkout with idempotent retries, append-only audit trail, role-based access and two-step login for staff.",
+      "Stripe checkout and refunds, the order life cycle from payment to delivery, a 12-hour return window and returns.",
+      "Now also own the React and TypeScript frontend: code reviews, an audit against the API, and the move to Next.js.",
       "Mentoring a junior developer through each build.",
     ],
   },
@@ -224,6 +230,7 @@ export const otherProjects = [
 ]
 
 export const stack: { group: string; items: string[] }[] = [
+  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java"] },
   { group: "Backend", items: ["Python", "Django", "Django REST Framework", "FastAPI", "Flask", "Node.js", "Express", "Spring Boot"] },
   { group: "Frontend", items: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Vite"] },
   { group: "Data", items: ["PostgreSQL", "MySQL", "SQLite", "Redis", "MongoDB", "Prisma", "Supabase"] },
@@ -233,7 +240,7 @@ export const stack: { group: string; items: string[] }[] = [
 ]
 
 export const education = [
-  { name: "Semicolon Africa", detail: "Software engineering, Techpreneurship Programme (certification pending)", dates: "2024 – 2025" },
+  { name: "Semicolon Africa", detail: "Software engineering, Techpreneurship Programme (certification pending); Java and Spring Boot capstone", dates: "2024 – 2025" },
   { name: "Henley Business School, University of Reading", detail: "Business Management & Entrepreneurship module (awaiting certification)", dates: "2025" },
   { name: "Lagos State University", detail: "B.Tech., Project Management Technology", dates: "2015 – 2021" },
   { name: "National Youth Service Corps", detail: "Community development and service", dates: "2023" },
