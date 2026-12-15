@@ -14,7 +14,7 @@ export const profile = {
   cv: "/Afeez-Temitope-Bello-CV.pdf",
   photo: "/images/afeez.webp",
   photoAlt: "Bello Afeez Temitope, software engineer and co-founder of Klassrun",
-  headline: ["Co-founder of Klassrun.", "Software engineer building production systems in Lagos, Nigeria."],
+  headline: "Software engineer building production systems in Lagos, Nigeria.",
   subline:
     "I build AI-powered school software for Nigerian schools, and production backends with Python/Django, Node.js and Next.js.",
 }
