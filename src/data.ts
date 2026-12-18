@@ -105,8 +105,7 @@ export const caseStudies: CaseStudy[] = [
     hrefLabel: "Visit the council site",
     logo: "/ibeju-lekki-logo.webp",
     logoAlt: "Ibeju-Lekki Local Government logo",
-    // TODO: replace TODO_URL with the page on ibejulekki.lg.gov.ng that shows your profile
-    links: [{ label: "Credited on the official site", href: "TODO_URL" }],
+    links: [{ label: "Credited by name on the council site", href: "https://ibejulekki.lg.gov.ng/klassrun.html" }],
     images: [{ src: "/ibeju-lekki-site.webp", alt: "Ibeju-Lekki Local Government website", width: 943, height: 917 }],
   },
   {
@@ -161,8 +160,6 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Node.js", "Express", "PostgreSQL", "Prisma", "Paystack", "Cloudinary"],
     note: {
       text: "Backend only, delivered under client confidentiality.",
-      // TODO: put the Medium article URL here once it's published; until then only the first sentence shows
-      link: { label: "Architecture write-up on Medium.", href: "TODO_MEDIUM_URL" },
     },
     images: [{ src: "/ayur.webp", alt: "AYUR healthcare app", width: 400, height: 225 }],
   },
